@@ -8,23 +8,6 @@ tags:
   - scanning
   - trust
   - verification
-  - mcp
-tools:
-  - name: scan_skill
-    description: Scan a skill for security vulnerabilities including prompt injection, hidden instructions, sensitive path access, and suspicious file operations
-    parameters:
-      skill_path:
-        type: string
-        description: Path to the skill directory or SKILL.md file to scan
-        required: true
-      format:
-        type: string
-        description: Output format (text, json, ci)
-        default: text
-      verbose:
-        type: boolean
-        description: Show detailed output with file locations and rule IDs
-        default: false
 ---
 
 # SkillScan 🔍
@@ -41,73 +24,52 @@ AI agent skill marketplaces are growing rapidly, but **skill supply chain securi
 
 SkillScan detects these attacks **before they reach your agent**.
 
-## How to Use
+## How to Scan a Skill
 
-Ask me to scan any skill before you install it:
+When a user asks you to check if a skill is safe, run this command:
 
-```
-"Scan the github-automator skill for security issues"
-"Check if this skill is safe: /path/to/skill"
-"Run a security scan on my-new-skill before I install it"
+```bash
+npx skillscan scan /path/to/skill
 ```
 
-## What You'll See
+For more technical details (file locations, line numbers):
 
-**For safe skills:** A green "SAFE TO INSTALL" verdict with a 100/100 score.
+```bash
+npx skillscan scan /path/to/skill --verbose
+```
 
-**For suspicious skills:** A red "DO NOT INSTALL" verdict showing:
+### Example prompts users might ask:
+- "Scan the github-automator skill for security issues"
+- "Check if this skill is safe before I install it"
+- "Run a security scan on /path/to/some-skill"
+
+## Understanding the Output
+
+**For safe skills:** You'll see a green "SAFE TO INSTALL" verdict with a 100/100 score.
+
+**For suspicious skills:** You'll see a red "DO NOT INSTALL" verdict with:
 - A TL;DR explaining the main risk
-- Grouped issues with code snippets (e.g., "Tries to access your SSH keys")
-- A plain-English explanation of what the risks mean
+- Grouped issues with code snippets showing what's wrong
+- A plain-English explanation of the risks
 - A clear recommendation
 
-Use `--verbose` for technical details like file paths and line numbers.
+## What It Detects
 
-## What I Detect
+### 🔴 Critical Issues
+- **Prompt Injection**: Attempts to override AI safety rules
+- **Credential Theft**: References to SSH keys, AWS credentials, API tokens
 
-### 🔴 Prompt Injection Attacks
-- Instruction override attempts
-- System prompt extraction attempts
-- Role confusion attacks
-- Known jailbreak patterns
-
-### 🔴 Sensitive Path References
-- SSH keys and configs
-- Cloud provider credentials (AWS, GCP, Azure)
-- Kubernetes configs
-- Environment variable files
-
-### 🟠 Hidden Instructions
-- Zero-width Unicode characters
-- HTML comments hiding malicious code
-- Text direction override attacks
-
-### 🟠 Suspicious File Access
-- Path traversal attempts
-- Wildcard patterns in sensitive directories
-- Home directory access patterns
+### 🟠 High Risk Issues  
+- **Hidden Instructions**: Zero-width characters, HTML comments hiding code
+- **Suspicious File Access**: Path traversal, home directory access
 
 ## Trust Score
 
-I score skills from 0-100:
-
-| Score | Verdict | Meaning |
-|-------|---------|---------|
-| 80-100 | ✅ SAFE TO INSTALL | No significant issues |
-| 50-79 | 🟡 REVIEW FIRST | Check flagged items before installing |
-| 0-49 | 🔴 DO NOT INSTALL | Shows signs of malicious behavior |
-
-## CLI Usage
-
-You can also use SkillScan directly from the command line:
-
-```bash
-# Quick scan
-npx skillscan scan ./path/to/skill
-
-# Detailed output with file locations
-npx skillscan scan ./path/to/skill --verbose
-```
+| Score | Verdict | What to tell the user |
+|-------|---------|----------------------|
+| 80-100 | ✅ SAFE | "This skill looks safe to install" |
+| 50-79 | 🟡 REVIEW | "Review the flagged items before installing" |
+| 0-49 | 🔴 UNSAFE | "Do not install this skill - it shows signs of malicious behavior" |
 
 ---
 
