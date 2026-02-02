@@ -85,7 +85,15 @@ function formatUnsafeResult(result: ScanResult, verbose: boolean): string {
     ? ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW']
     : ['CRITICAL', 'HIGH', 'MEDIUM'];
   
-  for (const [ruleId, findings] of Object.entries(groupedFindings)) {
+  // Sort groups by highest severity (CRITICAL first)
+  const sortedGroups = Object.entries(groupedFindings).sort(([, a], [, b]) => {
+    const severityRank: Record<Severity, number> = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
+    const aRank = severityRank[getHighestSeverity(a)];
+    const bRank = severityRank[getHighestSeverity(b)];
+    return aRank - bRank;
+  });
+  
+  for (const [ruleId, findings] of sortedGroups) {
     // Filter to relevant severities
     const relevantFindings = findings.filter(f => severityOrder.includes(f.severity));
     if (relevantFindings.length === 0) continue;
