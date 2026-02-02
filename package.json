@@ -1,6 +1,6 @@
 {
   "name": "skillscan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Trust verification layer for AI agent skill marketplaces - scan, score, and verify skills before installation",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -15,7 +15,16 @@
     "lint": "eslint src/**/*.ts",
     "prepublishOnly": "npm run build"
   },
-  "keywords": ["security", "ai", "agent", "skills", "mcp", "scanner", "trust", "verification"],
+  "keywords": [
+    "security",
+    "ai",
+    "agent",
+    "skills",
+    "mcp",
+    "scanner",
+    "trust",
+    "verification"
+  ],
   "author": "dejimarquis",
   "license": "MIT",
   "repository": {
