@@ -1,0 +1,42 @@
+{
+  "name": "skillscan",
+  "version": "0.1.0",
+  "description": "Trust verification layer for AI agent skill marketplaces - scan, score, and verify skills before installation",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "skillscan": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/cli/index.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/**/*.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["security", "ai", "agent", "skills", "mcp", "scanner", "trust", "verification"],
+  "author": "Ayodeji Marquis",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ayodejimarquis/SkillScan"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.2.0",
+    "@typescript-eslint/eslint-plugin": "^8.54.0",
+    "@typescript-eslint/parser": "^8.54.0",
+    "eslint": "^9.39.2",
+    "jest": "^30.2.0",
+    "prettier": "^3.8.1",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "gray-matter": "^4.0.3"
+  }
+}
