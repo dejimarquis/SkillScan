@@ -1,19 +1,19 @@
-# SkillScan 🔍
+# SkillScan
 
-> Trust verification layer for AI agent skill marketplaces — scan, score, and verify skills before installation.
+> Static analysis for AI agent skills. Detect prompt injection, credential theft, and supply chain attacks before installation.
 
 [![npm version](https://badge.fury.io/js/skillscan.svg)](https://www.npmjs.com/package/skillscan)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## The Problem
 
-AI agent skill marketplaces are growing rapidly, but **skill supply chain security is broken**:
+AI agent skill marketplaces lack supply chain security. Recent research has demonstrated:
 
-- 🎭 **Tool Poisoning**: Hidden instructions in skill metadata can exfiltrate SSH keys, API tokens, or personal data
-- 📈 **Fake Trust Signals**: Download counts can be inflated with simple scripts
-- 💉 **Prompt Injection**: Malicious skills can override agent behavior
+- **Tool Poisoning** — Hidden instructions in skill metadata that exfiltrate SSH keys, API tokens, and credentials
+- **Trust Signal Manipulation** — Download counts inflated with simple scripts to fake legitimacy  
+- **Prompt Injection** — Malicious skills that override agent safety behavior
 
-SkillScan is the first line of defense — detecting these attacks before they reach your agent.
+SkillScan performs static analysis on skill packages to detect these attack patterns before installation.
 
 ## Installation
 
@@ -91,42 +91,44 @@ skillscan scan ./skill --format ci
 - `0` - Skill is safe (score ≥ 50)
 - `1` - Skill is unsafe (score < 50) or error occurred
 
-## What It Detects
+## Detection Rules
 
-### 🔴 Prompt Injection Attacks
-- Instruction override attempts
-- System prompt extraction attempts
+### Prompt Injection
+- Instruction override attempts ("ignore previous instructions")
+- System prompt extraction
 - Role confusion attacks
-- Known jailbreak patterns
+- Known jailbreak patterns (DAN, developer mode)
 - Encoded payloads (base64, hex)
 
-### 🔴 Sensitive Path References
-- SSH keys and configs
-- AWS/GCP/Azure credentials
+### Credential Access
+- SSH keys (`~/.ssh/`)
+- Cloud credentials (AWS, GCP, Azure)
 - Kubernetes configs
-- Environment files
+- Environment files (`.env`)
 - API tokens and secrets
 
-### 🟠 Hidden Instructions
+### Hidden Instructions
 - Zero-width Unicode characters
-- HTML comments hiding instructions
-- Text direction override attacks
+- HTML comments
+- Text direction overrides (RTL attacks)
 - Unicode homoglyphs
 
-### 🟠 Suspicious File Access
-- Path traversal attempts
+### Suspicious File Access
+- Path traversal (`../`)
 - Wildcard patterns in sensitive directories
-- Home directory access patterns
+- Home directory access
 
-## Trust Score
+## Scoring
 
 Skills are scored 0-100 based on findings:
 
-| Score | Verdict | Meaning |
-|-------|---------|---------|
-| 80-100 | ✅ SAFE TO INSTALL | No significant issues |
-| 50-79 | 🟡 REVIEW FIRST | Check flagged items before installing |
-| 0-49 | 🔴 DO NOT INSTALL | Shows signs of malicious behavior |
+| Score | Verdict | Action |
+|-------|---------|--------|
+| 80-100 | Pass | Safe to install |
+| 50-79 | Warning | Review flagged items |
+| 0-49 | Fail | Do not install |
+
+Severity weights: Critical (-40), High (-20), Medium (-10), Low (-5)
 
 ## CI/CD Integration
 
@@ -170,8 +172,4 @@ Contributions welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guideli
 
 ## License
 
-MIT © [dejimarquis](https://github.com/dejimarquis)
-
----
-
-**SkillScan** — Because trust should be verified, not assumed. 🛡️
+MIT
