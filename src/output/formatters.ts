@@ -99,9 +99,10 @@ function formatUnsafeResult(result: ScanResult, verbose: boolean): string {
     const countSuffix = relevantFindings.length > 1 ? ` (${relevantFindings.length} instances)` : '';
     lines.push(`  ${icon} ${description}${countSuffix}`);
     
-    // Show the most relevant code snippet
+    // Show the most relevant code snippet (full in verbose, truncated in default)
     if (example) {
-      lines.push(`     "${truncate(example, 55)}"`);
+      const snippet = verbose ? example : truncate(example, 80);
+      lines.push(`     "${snippet}"`);
     }
     
     // In verbose mode, show all locations
