@@ -2,7 +2,7 @@
 name: skillscan
 description: Security scanner for AI agent skills - detect prompt injection, data exfiltration, and supply chain attacks before installation
 version: 0.1.0
-author: ayodejimarquis
+author: dejimarquis
 tags:
   - security
   - scanning

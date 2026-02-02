@@ -170,7 +170,7 @@ Contributions welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guideli
 
 ## License
 
-MIT © [Ayodeji Marquis](https://github.com/ayodejimarquis)
+MIT © [dejimarquis](https://github.com/dejimarquis)
 
 ---
 
